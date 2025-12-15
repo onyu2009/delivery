@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>배달의민족 기능제안 프로토타입</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="mobile-frame">
+        <div class="status-bar">
+            <span>12:30</span>
+            <div class="icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <header>
+            <h1 id="page-title">함께 주문</h1>
+        </header>
+
+        <main>
+            <section id="tab-payment" class="tab-content active">
+                <div class="menu-summary">
+                    <h3>엽기떡볶이 영종점</h3>
+                    <div class="menu-item">
+                        <span>엽기떡볶이 (오리지널)</span>
+                        <span>14,000원</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>주먹김밥</span>
+                        <span>2,000원</span>
+                    </div>
+                    <div class="menu-item">
+                        <span>모듬튀김</span>
+                        <span>2,000원</span>
+                    </div>
+                    <hr>
+                    <div class="total-price">
+                        <span>총 결제금액</span>
+                        <span>18,000원</span>
+                    </div>
+                </div>
+
+                <div class="payment-options">
+                    <h4>결제 방식 선택</h4>
+                    <label class="radio-card">
+                        <input type="radio" name="payType" value="alone" checked>
+                        <div class="card-content">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <strong>혼자 결제</strong>
+                                <p>전액을 내가 결제합니다.</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="payType" value="split">
+                        <div class="card-content">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>자동 분할 결제 (N빵)</strong>
+                                <p>인원수대로 나누어 송금 요청합니다.</p>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="payType" value="mymenu">
+                        <div class="card-content">
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <strong>내 메뉴만 결제</strong>
+                                <p>내가 시킨 메뉴 가격만 결제합니다.</p>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+                <button class="btn-primary" onclick="processPayment()">결제하기</button>
+            </section>
+
+            <section id="tab-community" class="tab-content">
+                <div class="community-header">
+                    <span>우리 동네 배달 팟</span>
+                    <button class="btn-small" onclick="toggleWriteForm()">글쓰기</button>
+                </div>
+
+                <div id="write-box" class="write-box hidden">
+                    <input type="text" id="post-title" placeholder="제목 (예: 6시 치킨 팟 구함)">
+                    <textarea id="post-content" placeholder="내용을 입력하세요"></textarea>
+                    <button class="btn-primary" onclick="addPost()">등록</button>
+                </div>
+
+                <div id="post-list" class="post-list">
+                    </div>
+            </section>
+
+            <section id="tab-game" class="tab-content">
+                <div class="game-nav">
+                    <button onclick="switchGameTab('apple')" class="active">사과게임</button>
+                    <button onclick="switchGameTab('calendar')">출석</button>
+                    <button onclick="switchGameTab('roulette')">룰렛</button>
+                </div>
+
+                <div id="sub-apple" class="sub-tab active">
+                    <div class="game-area">
+                        <h3>10초 동안 사과를 잡으세요!</h3>
+                        <div class="score-board">
+                            <span>남은 시간: <b id="timer">10</b>s</span>
+                            <span>점수: <b id="score">0</b></span>
+                        </div>
+                        <div id="apple-container">
+                            <button id="start-btn" onclick="startGame()">게임 시작</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sub-calendar" class="sub-tab">
+                    <div class="calendar-header">
+                        <h3>12월 출석체크</h3>
+                        <p>매일 출석하고 쿠폰 받자!</p>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        </div>
+                    <button class="btn-primary" onclick="checkIn()">오늘 출석하기</button>
+                </div>
+
+                <div id="sub-roulette" class="sub-tab">
+                    <div class="roulette-container">
+                        <div class="pointer">▼</div>
+                        <div class="wheel" id="wheel">
+                            <div class="segment" style="--i:0;"><span>1000원</span></div>
+                            <div class="segment" style="--i:1;"><span>꽝</span></div>
+                            <div class="segment" style="--i:2;"><span>무료배달</span></div>
+                            <div class="segment" style="--i:3;"><span>500원</span></div>
+                            <div class="segment" style="--i:4;"><span>2000원</span></div>
+                            <div class="segment" style="--i:5;"><span>꽝</span></div>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="spinWheel()">룰렛 돌리기</button>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="switchTab('payment')">
+                <i class="fas fa-receipt"></i>
+                <span>함께주문</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('community')">
+                <i class="fas fa-comments"></i>
+                <span>커뮤니티</span>
+            </button>
+            <button class="nav-item" onclick="switchTab('game')">
+                <i class="fas fa-gamepad"></i>
+                <span>이벤트</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
